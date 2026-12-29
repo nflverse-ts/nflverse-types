@@ -1,4 +1,5 @@
-import { describe, expectTypeOf, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import { HISTORICAL_TEAMS, NFL_TEAMS } from '../src/constants.js';
 import type {
   AnyTeam,
   CurrentTeam,
@@ -16,6 +17,12 @@ describe('types', () => {
     expectTypeOf<CurrentTeam>().toMatchTypeOf<AnyTeam>();
     expectTypeOf<HistoricalTeam>().toMatchTypeOf<AnyTeam>();
     expectTypeOf<AnyTeam>().toMatchTypeOf<Team>();
+  });
+
+  it('keeps NFL_TEAMS and HISTORICAL_TEAMS usable with arbitrary string lookups', () => {
+    const dynamicTeam: string = 'KC';
+    expect(NFL_TEAMS.includes(dynamicTeam)).toBe(true);
+    expect(HISTORICAL_TEAMS.includes(dynamicTeam)).toBe(false);
   });
 
   it('includes live nflverse positions, position groups, and game types', () => {

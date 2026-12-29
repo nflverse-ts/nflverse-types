@@ -1,4 +1,4 @@
-import type { GAME_TYPES, HISTORICAL_TEAMS, NFL_TEAMS, POSITION_GROUPS } from './constants.js';
+import type { GAME_TYPES, POSITION_GROUPS } from './constants.js';
 
 export type Season = number;
 
@@ -8,9 +8,41 @@ export type SeasonType = 'REG' | 'POST' | 'PRE';
 
 export type GameType = (typeof GAME_TYPES)[number];
 
-export type CurrentTeam = (typeof NFL_TEAMS)[number];
+export type CurrentTeam =
+  | 'BUF'
+  | 'MIA'
+  | 'NE'
+  | 'NYJ'
+  | 'BAL'
+  | 'CIN'
+  | 'CLE'
+  | 'PIT'
+  | 'HOU'
+  | 'IND'
+  | 'JAX'
+  | 'TEN'
+  | 'DEN'
+  | 'KC'
+  | 'LV'
+  | 'LAC'
+  | 'DAL'
+  | 'NYG'
+  | 'PHI'
+  | 'WAS'
+  | 'CHI'
+  | 'DET'
+  | 'GB'
+  | 'MIN'
+  | 'ATL'
+  | 'CAR'
+  | 'NO'
+  | 'TB'
+  | 'ARI'
+  | 'LA'
+  | 'SF'
+  | 'SEA';
 
-export type HistoricalTeam = (typeof HISTORICAL_TEAMS)[number];
+export type HistoricalTeam = 'SD' | 'STL' | 'OAK';
 
 export type AnyTeam = CurrentTeam | HistoricalTeam;
 

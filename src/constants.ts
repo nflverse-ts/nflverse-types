@@ -1,4 +1,4 @@
-import type { SeasonType } from './types.js';
+import type { CurrentTeam, HistoricalTeam, SeasonType, Team } from './types.js';
 
 export const MIN_SEASON = 1999;
 
@@ -14,7 +14,7 @@ export const GAME_TYPES = ['REG', 'WC', 'DIV', 'CON', 'SB'] as const;
 
 export const POSITION_GROUPS = ['DB', 'DL', 'LB', 'OL', 'QB', 'RB', 'SPEC', 'TE', 'WR'] as const;
 
-export const NFL_TEAMS = [
+const CURRENT_TEAMS: readonly CurrentTeam[] = [
   'BUF',
   'MIA',
   'NE',
@@ -47,8 +47,12 @@ export const NFL_TEAMS = [
   'LA',
   'SF',
   'SEA',
-] as const;
+];
 
-export const HISTORICAL_TEAMS = ['SD', 'STL', 'OAK'] as const;
+const HISTORICAL_TEAM_LIST: readonly HistoricalTeam[] = ['SD', 'STL', 'OAK'];
 
-export const ALL_TEAMS = [...NFL_TEAMS, ...HISTORICAL_TEAMS] as const;
+export const NFL_TEAMS: readonly Team[] = CURRENT_TEAMS;
+
+export const HISTORICAL_TEAMS: readonly string[] = HISTORICAL_TEAM_LIST;
+
+export const ALL_TEAMS: readonly string[] = [...CURRENT_TEAMS, ...HISTORICAL_TEAM_LIST];
