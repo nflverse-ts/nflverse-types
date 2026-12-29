@@ -1,32 +1,30 @@
-/**
- * @nflverse/types - Shared TypeScript types and constants for the nflverse ecosystem
- *
- * This package provides the foundational types and constants used across all
- * nflverse TypeScript packages, ensuring type consistency and optimal tree-shaking.
- *
- * @packageDocumentation
- */
-
-// Export all types
 export type {
+  AnyTeam,
+  Conference,
+  CurrentTeam,
+  DateString,
+  Division,
+  Down,
+  GameType,
+  HistoricalTeam,
+  NflverseMetadata,
+  Position,
+  PositionGroup,
   Season,
-  Week,
   SeasonType,
   Team,
-  DateString,
-  Down,
-  Conference,
-  Division,
-  Position,
+  Week,
 } from './types.js';
 
-// Export all constants
 export {
-  MIN_SEASON,
-  MAX_REGULAR_SEASON_WEEK,
-  MAX_PLAYOFF_WEEK,
-  SEASON_TYPES,
-  NFL_TEAMS,
-  HISTORICAL_TEAMS,
   ALL_TEAMS,
+  GAME_TYPES,
+  HISTORICAL_TEAMS,
+  MAX_PLAYOFF_WEEK,
+  MAX_REGULAR_SEASON_WEEK,
+  MIN_SEASON,
+  NFL_TEAMS,
+  NFLVERSE_DATA_TIMEZONE,
+  POSITION_GROUPS,
+  SEASON_TYPES,
 } from './constants.js';

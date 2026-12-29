@@ -1,88 +1,44 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
-  MIN_SEASON,
-  MAX_REGULAR_SEASON_WEEK,
-  MAX_PLAYOFF_WEEK,
-  SEASON_TYPES,
-  NFL_TEAMS,
-  HISTORICAL_TEAMS,
   ALL_TEAMS,
+  GAME_TYPES,
+  HISTORICAL_TEAMS,
+  MAX_PLAYOFF_WEEK,
+  MAX_REGULAR_SEASON_WEEK,
+  MIN_SEASON,
+  NFL_TEAMS,
+  NFLVERSE_DATA_TIMEZONE,
+  POSITION_GROUPS,
+  SEASON_TYPES,
 } from '../src/constants.js';
 
-describe('Constants', () => {
-  describe('MIN_SEASON', () => {
-    it('should be 1999', () => {
-      expect(MIN_SEASON).toBe(1999);
-    });
+describe('constants', () => {
+  it('defines season and week bounds', () => {
+    expect(MIN_SEASON).toBe(1999);
+    expect(MAX_REGULAR_SEASON_WEEK).toBe(18);
+    expect(MAX_PLAYOFF_WEEK).toBe(22);
+    expect(NFLVERSE_DATA_TIMEZONE).toBe('America/New_York');
   });
 
-  describe('MAX_REGULAR_SEASON_WEEK', () => {
-    it('should be 18', () => {
-      expect(MAX_REGULAR_SEASON_WEEK).toBe(18);
-    });
+  it('defines season types, game types, and position groups without duplicates', () => {
+    expect(SEASON_TYPES).toEqual(['REG', 'POST', 'PRE']);
+    expect(GAME_TYPES).toEqual(['REG', 'WC', 'DIV', 'CON', 'SB']);
+    expect(new Set(POSITION_GROUPS).size).toBe(POSITION_GROUPS.length);
+    expect(POSITION_GROUPS).toContain('SPEC');
   });
 
-  describe('MAX_PLAYOFF_WEEK', () => {
-    it('should be 22', () => {
-      expect(MAX_PLAYOFF_WEEK).toBe(22);
-    });
-  });
+  it('has 32 unique current franchises disjoint from historical franchises', () => {
+    expect(NFL_TEAMS).toHaveLength(32);
+    expect(new Set(NFL_TEAMS).size).toBe(32);
+    expect(NFL_TEAMS).toContain('LA');
+    expect(NFL_TEAMS).toContain('LV');
+    expect(NFL_TEAMS).toContain('LAC');
 
-  describe('SEASON_TYPES', () => {
-    it('should contain REG, POST, PRE', () => {
-      expect(SEASON_TYPES).toEqual(['REG', 'POST', 'PRE']);
-    });
-
-    it('should be readonly', () => {
-      expect(Object.isFrozen(SEASON_TYPES)).toBe(false); // Array is not frozen but type is readonly
-      expect(SEASON_TYPES).toHaveLength(3);
-    });
-  });
-
-  describe('NFL_TEAMS', () => {
-    it('should have 32 teams', () => {
-      expect(NFL_TEAMS).toHaveLength(32);
-    });
-
-    it('should include all current teams', () => {
-      expect(NFL_TEAMS).toContain('KC');
-      expect(NFL_TEAMS).toContain('BUF');
-      expect(NFL_TEAMS).toContain('SF');
-      expect(NFL_TEAMS).toContain('PHI');
-    });
-
-    it('should not include historical teams', () => {
-      expect(NFL_TEAMS).not.toContain('SD');
-      expect(NFL_TEAMS).not.toContain('STL');
-      expect(NFL_TEAMS).not.toContain('OAK');
-    });
-  });
-
-  describe('HISTORICAL_TEAMS', () => {
-    it('should include relocated teams', () => {
-      expect(HISTORICAL_TEAMS).toContain('SD'); // Now LAC
-      expect(HISTORICAL_TEAMS).toContain('STL'); // Now LA
-      expect(HISTORICAL_TEAMS).toContain('OAK'); // Now LV
-    });
-
-    it('should have 3 historical teams', () => {
-      expect(HISTORICAL_TEAMS).toHaveLength(3);
-    });
-  });
-
-  describe('ALL_TEAMS', () => {
-    it('should include both current and historical teams', () => {
-      expect(ALL_TEAMS).toHaveLength(35); // 32 + 3
-    });
-
-    it('should include current teams', () => {
-      expect(ALL_TEAMS).toContain('KC');
-      expect(ALL_TEAMS).toContain('SF');
-    });
-
-    it('should include historical teams', () => {
-      expect(ALL_TEAMS).toContain('SD');
-      expect(ALL_TEAMS).toContain('OAK');
-    });
+    const currentSet = new Set<string>(NFL_TEAMS);
+    for (const historical of HISTORICAL_TEAMS) {
+      expect(currentSet.has(historical)).toBe(false);
+    }
+    expect(HISTORICAL_TEAMS).toEqual(['SD', 'STL', 'OAK']);
+    expect(ALL_TEAMS).toEqual([...NFL_TEAMS, ...HISTORICAL_TEAMS]);
   });
 });
